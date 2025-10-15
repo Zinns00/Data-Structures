@@ -89,6 +89,49 @@ int main()
 int insertSortedLL(LinkedList *ll, int item)
 {
 	/* add your code here */
+	// 1.오름차순 정렬
+	// 2.이미 존재하면 실패 -1
+	// 3.인덱스의 위치를 반환해라
+
+	ListNode *temp;
+	int curindex = 0;
+
+	if (ll == NULL)
+	{
+		return -1;
+	}
+	else // 연결리스트 ll이 NULL이 아니면
+	{
+		temp = ll->head;
+		while (curindex <= ll->size) // curindex가 ll의 사이즈보다 작거나 같을 동안
+		{
+			if (curindex == ll->size) // 연결리스트에 아무것도 없음
+			{
+				insertNode(ll, curindex, item);
+				break;
+			}
+			else //(curindex < ll->size)
+			{
+				if (temp->item > item)
+				{
+					insertNode(ll, curindex, item);
+					break;
+				}
+				else if (temp->item == item)
+				{
+					curindex = -1;
+					break;
+				}
+				else
+				{ //(temp->index < item)
+					curindex = curindex + 1;
+					temp = temp->next;
+				}
+			}
+		}
+	}
+
+	return curindex;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////
